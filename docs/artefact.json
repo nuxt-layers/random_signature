@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "random-signature",
+  "name": "Random Signature",
+  "description": "Generates and interprets UUIDv4/v7 and generates secure random passwords, passphrases, tokens, identifiers and exportable key material locally; no allocation, credential issuance, retained secrets or key custody.",
+  "kind": "library",
+  "classification": "technical",
+  "ownership": "none",
+  "designRecord": "docs/libraries/random-signature/stateless-library-record.md",
+  "provides": [
+    {
+      "id": "generate-uuid",
+      "type": "service",
+      "description": "generate uuid within the stated ownership boundary."
+    },
+    {
+      "id": "validate-uuid",
+      "type": "service",
+      "description": "validate uuid within the stated ownership boundary."
+    },
+    {
+      "id": "generation-catalogue",
+      "type": "data",
+      "description": "Discover immutable generation profiles, public search aliases, localisable metadata and actual local availability."
+    },
+    {
+      "id": "generation-assessment",
+      "type": "service",
+      "description": "Validate requests and assess the specified generation distribution without generation."
+    },
+    {
+      "id": "generate-secret-material",
+      "type": "service",
+      "description": "Generate complete random strings, identifiers, tokens, key material and bounded bundles locally."
+    },
+    {
+      "id": "format-generated-material",
+      "type": "service",
+      "description": "Format generated values for deliberate local transfer without network or persistence."
+    },
+    {
+      "id": "secret-string-errors",
+      "type": "errors",
+      "description": "Source-owned schema-1 error catalogue and safe outcomes."
+    },
+    {
+      "id": "secret-string-presentation",
+      "type": "presentation",
+      "description": "Optional browser-only quick generation workspace, searchable profile catalogue, specialist configuration and result flows, instance-local favourites and host-owned safe preferences, and constrained embeddable generator field with explicit selection, masking, copying and export."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Native source-owned contextual help for discovery, specialist profiles, safe delivery, preferences and embedded generation."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Source-owned localisable profile, control, assessment, confirmation, error, state and accessibility messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "error-normalisation",
+      "optional": false,
+      "rationale": "Conform to the schema-1 source error catalogue contract for headless generation; no service or initialisation.",
+      "scope": "Error catalogue semantics and types"
+    },
+    {
+      "id": "error-normalisation",
+      "optional": true,
+      "interface": "normalise-error",
+      "rationale": "Optional browser workspace uses safe source-owned error projection.",
+      "scope": "Optional presentation",
+      "absenceMode": "Disable presentation; core returns safe codes."
+    },
+    {
+      "id": "theme-manager",
+      "optional": true,
+      "interface": "effective-theme",
+      "rationale": "Host-supplied semantic presentation theme for optional components.",
+      "scope": "Optional presentation",
+      "absenceMode": "Disable presentation; no unstyled fallback."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "rationale": "Use the designated generic accessible controls and shared workspace components through the host-composed public Nuxt contract; all generation and task-specific interaction remain owned by Secret String.",
+      "scope": "Optional standard presentation",
+      "absenceMode": "Disable standard presentation; core and compliant independently host-drawn screens remain usable."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "error-normalisation",
+      "type": "interface-consumption",
+      "rationale": "Source error catalogue contract and optional safe error projection."
+    },
+    {
+      "target": "theme-manager",
+      "type": "interface-consumption",
+      "interface": "effective-theme",
+      "rationale": "Host supplies the effective theme to optional presentation."
+    },
+    {
+      "target": "ui",
+      "type": "interface-consumption",
+      "interface": "component-library",
+      "rationale": "Standard optional workspace and field consume public shared form, action, alert and layout primitives; no reverse or headless dependency."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0004",
+    "ADR-0008",
+    "ADR-0009",
+    "ADR-0010",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0019",
+    "ADR-0020",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": [],
+  "implementation": [
+    "typescript"
+  ],
+  "deployment": [
+    "in-process"
+  ],
+  "presentation": "optional",
+  "subtype": "stateless",
+  "aliases": [
+    "uuid-generator",
+    "UUID-generator",
+    "secret-string"
+  ]
+}
